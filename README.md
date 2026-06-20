@@ -52,6 +52,8 @@ Run the application:
 python main.py
 ```
 
+This project is no longer under active development. It remains available as a learning project documenting my introduction to machine learning and computer vision.
+
 ## What I Learned
 
 This was my first large Python project and my introduction to machine learning. Building it taught me how to:
