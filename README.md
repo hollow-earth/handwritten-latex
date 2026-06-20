@@ -1,28 +1,76 @@
 # handwritten-latex
-AI that converts my terrible handwriting into LaTeX code in order to semi-automatically clean up my notes. This does not take care of formatting. Formatting is left up to the user to deal with by outputting raw LaTeX code for the user to rearrange.
 
-I used Tensor Flow (with Python) to train the neural network with data from [MNIST database](http://yann.lecun.com/exdb/mnist/), [handwritten math symbols dataset](https://www.kaggle.com/xainano/handwrittenmathsymbols) and my own handwritten data for missing symbols. Credit to those providers for immensely helping creating the training/testing set. My own images are published in one folder in this repository.
+## Overview
 
-Additional sets used (credit to their respective authors):
-- [Handwritten Math Symbols](https://www.kaggle.com/sagyamthapa/handwritten-math-symbols) by sagyamthapa
-- [Handwritten math symbol and digit dataset](https://www.kaggle.com/clarencezhao/handwritten-math-symbol-dataset) by clarencezhao
-- [Handwritten Mathematical Expressions](https://www.kaggle.com/rtatman/handwritten-mathematical-expressions) by rtatman
+A machine learning project that converts handwritten mathematical expressions into raw LaTeX code. The application combines image processing with a convolutional neural network (CNN) to recognize handwritten symbols and reconstruct mathematical notation.
 
-This is my first machine learning project (and first big project involving Python). As such, any kind of suggestion would be welcome. Merge and pull requests are more than welcome, provided that they are well explained. I tried focusing on GUI, machine learning, and general programming structure. Obviously, code is a bit scuffed, but I'll try to improve it as much as possible later down the line.
+The project was created to help digitize handwritten notes without requiring manual transcription. While it generates valid LaTeX commands, document formatting is intentionally left to the user.
 
-## Tasks and Planning
-I split the project between four different steps:
-- Step 1: Train the bot to recognize all signs, digits, letters, etc. This was done by feeding images that are 48x48.
-- Step 2: Image processing. Basically, using the cv2 threshold function.
-- Step 3: Bounding boxes algorithm to split the digits and letters into multiple images that are then fed to the trained model
-- Step 4: Output to the GUI the raw LaTeX code
+## Features
 
-## Known problems
-These are the problems I have yet to address:
-- Crappy UI needs redesign
-- Magnifying the image does not allow for scrolling or dynamic resizing
+* Recognizes handwritten digits, letters, and mathematical symbols
+* Image preprocessing using OpenCV
+* Character segmentation using bounding boxes
+* CNN-based symbol classification with TensorFlow
+* Outputs raw LaTeX code for further editing
 
-## To do
-- Retrain the bot with 46+2x46+2 images (only done MNIST so far)
-- Integrate training with the UI (yellow button)
-- User guide OR labels for the buttons and images
+## Built With
+
+* Python
+* TensorFlow
+* OpenCV
+* NumPy
+* Tkinter (GUI)
+
+### Training Data
+
+The model was trained using a combination of public datasets and custom handwritten samples to improve recognition of missing symbols.
+
+Public datasets used:
+
+* [MNIST](http://yann.lecun.com/exdb/mnist/)
+* [Handwritten math symbols dataset](https://www.kaggle.com/xainano/handwrittenmathsymbols) by xainano
+* [Handwritten Math Symbols](https://www.kaggle.com/sagyamthapa/handwritten-math-symbols) by sagyamthapa
+* [Handwritten Math Symbol and Digit Dataset](https://www.kaggle.com/clarencezhao/handwritten-math-symbol-dataset) by clarencezhao
+* [Handwritten Mathematical Expressions](https://www.kaggle.com/rtatman/handwritten-mathematical-expressions) by rtatman
+
+My own handwritten samples used for training are also included in this repository.
+
+## Building
+
+Clone the repository and install the required Python packages:
+
+```bash
+git clone https://github.com/<username>/handwritten-latex.git
+cd handwritten-latex
+pip install cv2 numpy tkinter PIL matplotlib skimage.io mnist
+```
+
+Run the application:
+
+```bash
+python main.py
+```
+
+## What I Learned
+
+This was my first large Python project and my introduction to machine learning. Building it taught me how to:
+
+* Train and evaluate convolutional neural networks
+* Build image processing pipelines with OpenCV
+* Prepare and combine datasets for supervised learning
+* Design a multi-stage application that integrates preprocessing, inference, and a graphical interface
+
+Looking back, many implementation choices could be improved, but the project gave me a solid foundation in computer vision and machine learning.
+
+## Future Work
+
+* Improve the user interface
+* Support scrolling and zooming on larger images
+* Retrain the model using a larger and more balanced dataset
+* Improve recognition accuracy for complex mathematical expressions
+* Preserve equation layout instead of outputting only raw LaTeX
+
+## Acknowledgements
+
+Thanks to the creators of the public handwriting datasets used for training and testing. Their work made this project possible.
